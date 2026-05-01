@@ -1,6 +1,7 @@
 import { AppProvider } from './context/AppContext';
 import { GraphCanvas } from './components/Graph/GraphCanvas';
 import { DetailPanel } from './components/DetailPanel/DetailPanel';
+import { FeatureFlagPanel } from './components/FeatureFlagPanel';
 
 function App() {
   return (
@@ -9,6 +10,7 @@ function App() {
         <GraphCanvas />
         <DetailPanel />
       </div>
+      <FeatureFlagPanel />
     </AppProvider>
   );
 }
