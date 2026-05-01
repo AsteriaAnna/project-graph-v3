@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { featureFlags, DEFAULT_FLAGS } from '../utils/featureFlags';
+import { featureFlags } from '../utils/featureFlags';
 
 export const FeatureFlagPanel: React.FC = () => {
   const [flags, setFlags] = useState(featureFlags.getAllFlags());

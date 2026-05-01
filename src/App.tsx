@@ -10,7 +10,7 @@ function App() {
         <GraphCanvas />
         <DetailPanel />
       </div>
-      <FeatureFlagPanel />
+      {import.meta.env.DEV && <FeatureFlagPanel />}
     </AppProvider>
   );
 }

@@ -4,15 +4,11 @@ import { getLogger } from '../../utils/logger';
 const logger = getLogger('DetailPanel');
 
 export function DetailPanel() {
-  const { selectedNode } = useApp();
+  const { selectedNode, dispatch } = useApp();
 
   if (!selectedNode) {
     logger.debug('DetailPanel rendering: no node selected');
-    return (
-      <div className="w-96 bg-white border-l border-gray-200 p-6 flex items-center justify-center">
-        <p className="text-gray-400 text-sm">点击节点查看详情</p>
-      </div>
-    );
+    return null;
   }
 
   logger.info('DetailPanel rendering: node selected', {
@@ -21,9 +17,23 @@ export function DetailPanel() {
     node_name: selectedNode.name
   });
 
+  const handleClose = () => {
+    logger.info('Closing detail panel');
+    dispatch({ type: 'SELECT_NODE', payload: null });
+  };
+
   return (
-    <div className="w-96 bg-white border-l border-gray-200 p-6 overflow-y-auto">
-      <div className="flex items-center gap-3 mb-6">
+    <div className="w-96 bg-white border-l border-gray-200 p-6 overflow-y-auto relative">
+      <button
+        onClick={handleClose}
+        className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div className="flex items-center gap-3 mb-6 pr-8">
         <span className="text-4xl">{selectedNode.icon || '📄'}</span>
         <div>
           <h2 className="text-2xl font-bold text-gray-800">{selectedNode.name}</h2>
